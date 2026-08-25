@@ -42,8 +42,12 @@ html[data-theme='dark'] {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   font-family: "Segoe UI", Tahoma, sans-serif;
   background: var(--bg);
   color: var(--text);
@@ -54,6 +58,11 @@ button,
 input,
 textarea {
   font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .app-shell {
@@ -92,6 +101,7 @@ textarea {
 }
 
 .container {
+  width: min(100%, 1200px);
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1rem 3rem;
@@ -332,7 +342,7 @@ th {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -345,6 +355,8 @@ th {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
+  min-height: 150px;
+  justify-content: center;
 }
 
 .stat-card.accent {
@@ -405,11 +417,29 @@ th {
 }
 
 @media (max-width: 768px) {
+  .topbar {
+    padding: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .brand {
+    font-size: 1.2rem;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .container {
+    padding: 1rem 0.75rem 2rem;
+  }
+
   .search-bar,
   .page-head,
   .section-head,
-  .button-row,
-  .main-nav {
+  .button-row {
     flex-direction: column;
     align-items: stretch;
   }
@@ -421,7 +451,23 @@ th {
     grid-template-columns: 1fr;
   }
 
-  .topbar {
-    padding: 1rem;
+  .stat-card {
+    min-height: 120px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  input,
+  textarea,
+  button,
+  select {
+    font-size: 16px;
   }
 }

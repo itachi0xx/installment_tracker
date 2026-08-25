@@ -134,20 +134,26 @@ def get_customer_by_id(customer_id: int):
 
 def get_dashboard_stats():
     with get_connection() as conn:
-        row = conn.execute(
+        rows = conn.execute(
             """
             SELECT
-                COUNT(*) AS total_customers,
-                COALESCE(SUM(device_price), 0) AS total_device_price,
-                COALESCE(SUM(down_payment), 0) AS total_down_payments,
-                COALESCE((SELECT SUM(amount) FROM installments), 0) AS total_received_installments
-            FROM customers
+                c.id,
+                c.device_price,
+                c.down_payment,
+                COALESCE((SELECT SUM(i.amount) FROM installments i WHERE i.customer_id = c.id), 0) AS total_received
+            FROM customers c
             """
-        ).fetchone()
+        ).fetchall()
 
-    stats = dict(row)
-    stats["total_customers"] = int(stats.get("total_customers") or 0)
-    stats["total_device_price"] = float(stats.get("total_device_price") or 0)
-    stats["total_down_payments"] = float(stats.get("total_down_payments") or 0)
-    stats["total_received_installments"] = float(stats.get("total_received_installments") or 0)
-    return stats
+    total_customers = len(rows)
+    total_device_price = sum(float(row["device_price"]) for row in rows)
+    total_remaining_devices = sum(
+        max(float(row["device_price"]) - float(row["down_payment"]) - float(row["total_received"]), 0.0)
+        for row in rows
+    )
+
+    return {
+        "total_customers": total_customers,
+        "total_device_price": total_device_price,
+        "total_remaining_devices": total_remaining_devices,
+    }

@@ -113,7 +113,9 @@ def test_dashboard_summary_page():
         assert "لوحة الإحصائيات" in html
         assert "عدد العملاء" in html
         assert "إجمالي سعر المنتجات" in html
-        assert "إجمالي الأقساط المستلمة" in html
+        assert "إجمالي الباقي للأجهزة" in html
+        assert "إجمالي الأقساط المستلمة" not in html
+        assert "إجمالي المقدم" not in html
 
 
 def test_customer_search_autocomplete():
