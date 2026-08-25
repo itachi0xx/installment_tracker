@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}العملاء{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>قائمة العملاء</h1>
+  <div class="button-row">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">لوحة الإحصائيات</a>
+    <a href="{{ url_for('add_customer') }}" class="btn btn-primary">+ إضافة عميل</a>
+  </div>
+</div>
+
+<form method="get" action="{{ url_for('customers_index') }}" class="search-bar" id="customer-search-form">
+  <div class="search-input-wrap">
+    <input
+      id="customer-search"
+      type="text"
+      name="search"
+      value="{{ search }}"
+      placeholder="بحث عن عميل بالاسم"
+      aria-label="بحث عن عميل"
+      autocomplete="off"
+    />
+    <ul id="search-suggestions" class="search-suggestions" aria-live="polite"></ul>
+  </div>
+  <button type="submit" class="btn btn-secondary">بحث</button>
+</form>
+
+<div class="card">
+  {% if customers %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>نوع الجهاز</th>
+            <th>سعر الجهاز</th>
+            <th>المدفوع</th>
+            <th>الباقي</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for customer in customers %}
+            <tr>
+              <td>{{ customer.name }}</td>
+              <td>{{ customer.device_type }}</td>
+              <td>{{ '%.2f'|format(customer.device_price|float) }}</td>
+              <td>{{ '%.2f'|format(customer.total_paid|float) }}</td>
+              <td>{{ '%.2f'|format(customer.remaining|float) }}</td>
+              <td class="actions">
+                <a href="{{ url_for('customer_details', customer_id=customer.id) }}" class="btn btn-info">عرض</a>
+                <a href="{{ url_for('edit_customer', customer_id=customer.id) }}" class="btn btn-secondary">تعديل</a>
+                <form method="post" action="{{ url_for('delete_customer_route', customer_id=customer.id) }}" onsubmit="return confirm('هل أنت متأكد من حذف هذا العميل؟ سيتم حذف سجل الأقساط الخاص به أيضًا.')">
+                  <button type="submit" class="btn btn-danger">حذف</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">لا يوجد عملاء مطابقون للبحث.</div>
+  {% endif %}
+</div>
+{% endblock %}

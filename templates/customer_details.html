@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}تفاصيل العميل{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ customer.name }}</h1>
+  <div class="button-row">
+    <a href="{{ url_for('customers_index') }}" class="btn btn-secondary">العودة</a>
+    <a href="{{ url_for('edit_customer', customer_id=customer.id) }}" class="btn btn-secondary">تعديل العميل</a>
+    <form method="post" action="{{ url_for('delete_customer_route', customer_id=customer.id) }}" onsubmit="return confirm('هل أنت متأكد من حذف هذا العميل؟ سيتم حذف سجل الأقساط الخاص به أيضًا.')">
+      <button type="submit" class="btn btn-danger">حذف العميل</button>
+    </form>
+  </div>
+</div>
+
+<div class="card details-card">
+  <div class="details-grid">
+    <div><strong>الاسم:</strong> {{ customer.name }}</div>
+    <div><strong>نوع الجهاز:</strong> {{ customer.device_type }}</div>
+    <div><strong>سعر الجهاز:</strong> {{ '%.2f'|format(customer.device_price|float) }}</div>
+    <div><strong>المقدم:</strong> {{ '%.2f'|format(customer.down_payment|float) }}</div>
+    <div><strong>عدد الأقساط:</strong> {{ customer.installment_count }}</div>
+    <div><strong>قيمة القسط:</strong> {{ '%.2f'|format(customer.installment_value|float) }}</div>
+    <div><strong>تاريخ الشراء:</strong> {{ customer.purchase_date }}</div>
+  </div>
+</div>
+
+<div class="summary-grid">
+  <div class="summary-box">
+    <span>إجمالي المدفوع</span>
+    <strong>{{ '%.2f'|format(customer.total_paid|float) }}</strong>
+  </div>
+  <div class="summary-box warning">
+    <span>الباقي</span>
+    <strong>{{ '%.2f'|format(customer.remaining|float) }}</strong>
+  </div>
+</div>
+
+<div class="section-head">
+  <h2>سجل الأقساط</h2>
+  <a href="{{ url_for('add_installment', customer_id=customer.id) }}" class="btn btn-primary">+ تسجيل قسط</a>
+</div>
+
+<div class="card">
+  {% if installments %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>رقم القسط</th>
+            <th>التاريخ</th>
+            <th>المبلغ</th>
+            <th>الملاحظة</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for installment in installments %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ installment.payment_date }}</td>
+              <td>{{ '%.2f'|format(installment.amount|float) }}</td>
+              <td>{{ installment.note or '-' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">لا توجد أقساط مسجلة حتى الآن.</div>
+  {% endif %}
+</div>
+{% endblock %}

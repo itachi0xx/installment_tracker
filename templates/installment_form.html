@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}تسجيل قسط{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>تسجيل قسط لــ {{ customer.name }}</h1>
+  <a href="{{ url_for('customer_details', customer_id=customer.id) }}" class="btn btn-secondary">عودة للتفاصيل</a>
+</div>
+
+<div class="card form-card">
+  <div class="balance-note">
+    الرصيد المتبقي الحالي: <strong>{{ '%.2f'|format(customer.remaining|float) }}</strong>
+  </div>
+
+  <form method="post" action="{{ url_for('add_installment', customer_id=customer.id) }}">
+    <div class="form-grid single-column">
+      <div class="field">
+        <label for="amount">مبلغ القسط</label>
+        <input id="amount" name="amount" type="number" step="0.01" min="0.01" value="{{ form_data.amount or '' }}" />
+        {% if errors.amount %}<div class="error">{{ errors.amount }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="payment_date">تاريخ الدفع</label>
+        <input id="payment_date" name="payment_date" type="date" value="{{ form_data.payment_date or '' }}" />
+        {% if errors.payment_date %}<div class="error">{{ errors.payment_date }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="note">ملاحظة (اختياري)</label>
+        <textarea id="note" name="note" rows="3">{{ form_data.note or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">حفظ القسط</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

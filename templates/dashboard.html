@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}لوحة الإحصائيات{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>لوحة الإحصائيات</h1>
+  <a href="{{ url_for('customers_index') }}" class="btn btn-secondary">العودة إلى العملاء</a>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-label">عدد العملاء</span>
+    <strong class="stat-value">{{ stats.total_customers }}</strong>
+  </div>
+
+  <div class="stat-card">
+    <span class="stat-label">إجمالي سعر المنتجات</span>
+    <strong class="stat-value">{{ '%.2f'|format(stats.total_device_price|float) }}</strong>
+  </div>
+
+  <div class="stat-card accent">
+    <span class="stat-label">إجمالي الأقساط المستلمة</span>
+    <strong class="stat-value">{{ '%.2f'|format(stats.total_received_installments|float) }}</strong>
+  </div>
+
+  <div class="stat-card muted">
+    <span class="stat-label">إجمالي المقدم</span>
+    <strong class="stat-value">{{ '%.2f'|format(stats.total_down_payments|float) }}</strong>
+  </div>
+</div>
+{% endblock %}

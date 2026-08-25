@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if mode == 'edit' %}تعديل العميل{% else %}إضافة عميل{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{% if mode == 'edit' %}تعديل العميل{% else %}إضافة عميل{% endif %}</h1>
+  <a href="{{ url_for('customers_index') }}" class="btn btn-secondary">عودة للقائمة</a>
+</div>
+
+<div class="card form-card">
+  <form method="post" action="{% if mode == 'edit' %}{{ url_for('edit_customer', customer_id=customer.id) }}{% else %}{{ url_for('add_customer') }}{% endif %}">
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">الاسم</label>
+        <input id="name" name="name" type="text" value="{{ form_data.name or '' }}" />
+        {% if errors.name %}<div class="error">{{ errors.name }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="device_type">نوع الجهاز</label>
+        <input id="device_type" name="device_type" type="text" value="{{ form_data.device_type or '' }}" />
+        {% if errors.device_type %}<div class="error">{{ errors.device_type }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="device_price">سعر الجهاز</label>
+        <input id="device_price" name="device_price" type="number" step="0.01" min="0" value="{{ form_data.device_price or '' }}" />
+        {% if errors.device_price %}<div class="error">{{ errors.device_price }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="down_payment">المقدم</label>
+        <input id="down_payment" name="down_payment" type="number" step="0.01" min="0" value="{{ form_data.down_payment or '' }}" />
+        {% if errors.down_payment %}<div class="error">{{ errors.down_payment }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="installment_count">عدد الأقساط</label>
+        <input id="installment_count" name="installment_count" type="number" min="0" step="1" value="{{ form_data.installment_count or '' }}" />
+        {% if errors.installment_count %}<div class="error">{{ errors.installment_count }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="installment_value">قيمة القسط</label>
+        <input id="installment_value" name="installment_value" type="number" step="0.01" min="0" value="{{ form_data.installment_value or '' }}" />
+        {% if errors.installment_value %}<div class="error">{{ errors.installment_value }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="purchase_date">تاريخ الشراء</label>
+        <input id="purchase_date" name="purchase_date" type="date" value="{{ form_data.purchase_date or '' }}" />
+        {% if errors.purchase_date %}<div class="error">{{ errors.purchase_date }}</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{% if mode == 'edit' %}حفظ التغييرات{% else %}إضافة العميل{% endif %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
