@@ -77,4 +77,30 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Auto-calculate installment value when device price, down payment, or installment count changes
+  const devicePriceInput = document.getElementById('device_price');
+  const downPaymentInput = document.getElementById('down_payment');
+  const installmentCountInput = document.getElementById('installment_count');
+  const installmentValueInput = document.getElementById('installment_value');
+
+  const computeInstallmentValue = () => {
+    if (!devicePriceInput || !downPaymentInput || !installmentCountInput || !installmentValueInput) return;
+    const price = parseFloat(devicePriceInput.value) || 0;
+    const down = parseFloat(downPaymentInput.value) || 0;
+    const count = parseInt(installmentCountInput.value) || 0;
+    if (count <= 0) {
+      installmentValueInput.value = '';
+      return;
+    }
+    const remaining = Math.max(price - down, 0);
+    const value = remaining / count;
+    installmentValueInput.value = Number.isFinite(value) ? value.toFixed(2) : '';
+  };
+
+  [devicePriceInput, downPaymentInput, installmentCountInput].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('input', computeInstallmentValue);
+  });
+
 });

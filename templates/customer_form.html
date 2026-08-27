@@ -42,8 +42,9 @@
       </div>
 
       <div class="field">
-        <label for="installment_value">قيمة القسط</label>
-        <input id="installment_value" name="installment_value" type="number" step="0.01" min="0" value="{{ form_data.installment_value or '' }}" />
+        <label for="installment_value">قيمة القسط (تحسب تلقائياً)</label>
+        <input id="installment_value" name="installment_value" type="number" step="0.01" min="0" value="{{ form_data.installment_value or '' }}" readonly />
+        <div class="muted-note">قيمة القسط تُحسب من (سعر الجهاز - المقدم) ÷ عدد الأقساط</div>
         {% if errors.installment_value %}<div class="error">{{ errors.installment_value }}</div>{% endif %}
       </div>
 

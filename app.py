@@ -144,6 +144,18 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
                     mode="new",
                 )
 
+            # compute installment_value server-side to ensure consistency
+            try:
+                price = float(form_data.get("device_price") or 0)
+                down = float(form_data.get("down_payment") or 0)
+                count = int(form_data.get("installment_count") or 0)
+                if count > 0:
+                    form_data["installment_value"] = f"{max(price - down, 0)/count:.2f}"
+                else:
+                    form_data["installment_value"] = "0.00"
+            except Exception:
+                form_data["installment_value"] = form_data.get("installment_value") or "0.00"
+
             customer_id = create_customer(form_data)
             flash("تمت إضافة العميل بنجاح.", "success")
             return redirect(url_for("customer_details", customer_id=customer_id))
@@ -180,6 +192,18 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
                     mode="edit",
                     customer=customer,
                 )
+
+            # compute installment_value on the server as well
+            try:
+                price = float(form_data.get("device_price") or 0)
+                down = float(form_data.get("down_payment") or 0)
+                count = int(form_data.get("installment_count") or 0)
+                if count > 0:
+                    form_data["installment_value"] = f"{max(price - down, 0)/count:.2f}"
+                else:
+                    form_data["installment_value"] = "0.00"
+            except Exception:
+                form_data["installment_value"] = form_data.get("installment_value") or "0.00"
 
             update_customer(customer_id, form_data)
             flash("تم تحديث بيانات العميل بنجاح.", "success")
